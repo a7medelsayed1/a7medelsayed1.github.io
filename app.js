@@ -60,3 +60,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();
     });
   });
 })();
+
+/* let the floating nav pill step out of the way while scrolling down */
+(function(){
+  var bar=document.querySelector('.bar');
+  if(!bar)return;
+  var last=scrollY,down=0;
+  addEventListener('scroll',function(){
+    var y=scrollY,dy=y-last;last=y;
+    if(y<140){bar.classList.remove('hide');down=0;return;}
+    if(dy>2){down+=dy;if(down>40){bar.classList.add('hide');down=0;}}
+    else if(dy<-2){bar.classList.remove('hide');down=0;}
+  },{passive:true});
+})();
