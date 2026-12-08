@@ -103,3 +103,8 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;padding:20px 22px 50
 .verr a{color:var(--c)}
 body.vin{overflow:hidden}
 @media(max-width:640px){.vbox video{max-height:76vh;max-width:92vw}.vclose{top:-48px;right:0}}
+
+/* keep card titles clear of the floating nav pill */
+:is(section[id],article[id]){scroll-margin-top:88px}
+.bar{transition:transform .25s ease,opacity .25s ease}
+.bar.hide{transform:translate(-50%,-180%);opacity:0}
